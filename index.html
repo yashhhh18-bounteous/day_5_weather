@@ -7,6 +7,10 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="https://unpkg.com/tailwindcss@2.2.19/dist/tailwind.min.css">
 </head>
+
+<style>
+    
+</style>
 <body>
 
  <nav class="navbar p-4 bg-black text-white">
@@ -18,9 +22,17 @@
 
 
 
-<div class="grid grid-cols-1 md:grid-cols-10 h-screen p-5 gap-4">
 
-  <div class="col-span-1 bg-slate-800 text-black p-4">
+
+
+
+
+
+
+<div class="relative">
+  <div class="grid grid-cols-1 md:grid-cols-10 h-screen p-5 gap-4">
+
+     <div class="col-span-1 bg-slate-800 text-black p-4">
     <button id="openBtn" class="border border-black px-2 py-1 rounded">
       Add new task
     </button>
@@ -38,6 +50,35 @@
     <h1 class="pb-5">Done</h1>
   </div>
 </div>
+    
+ 
+
+
+ 
+
+
+
+</div>
+
+
+<div class="flex justify-center mt-6">
+  <div
+    id="weather-container"
+    class="
+      bg-black bg-opacity-80 text-white
+      p-2 rounded-md shadow
+      min-w-[150px] text-sm font-sans
+      z-50 text-center
+      max-h-[90%] overflow-y-auto
+    "
+  ></div>
+</div>
+
+
+<div id="city-weather-list" class="flex flex-col gap-4 p-5 bg-slate-100">
+</div>
+
+
 
 
 

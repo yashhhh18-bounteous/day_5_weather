@@ -46,6 +46,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
 
 
+
 let tasks = [];
 
 
@@ -246,3 +247,145 @@ deleteTaskBtn.addEventListener("click", () => {
   currentTask = null;
 });
 
+
+
+function getWeather(lat, lon, callback) {
+  const url = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current_weather=true`;
+
+  fetch(url)
+    .then(res => res.json())
+    .then(data => {
+      callback(null, data);
+    })
+    .catch(err => {
+      callback(err, null);
+    });
+}
+
+const latitude = 13.0827;
+const longitude = 80.2707;
+
+function displayWeather() {
+  getWeather(latitude, longitude, (error, data) => {
+    if (error) {
+      console.error("Error fetching weather:", error);
+      return;
+    }
+
+    const w = data.current_weather;
+
+    const container = document.getElementById("weather-container");
+
+    container.innerHTML = `
+      <h2>Weather - Chennai</h2>
+      <table border="1" cellpadding="5">
+        <tr><th>Temperature</th><td>${w.temperature} °C</td></tr>
+        <tr><th>Wind Speed</th><td>${w.windspeed} km/h</td></tr>
+        <tr><th>Wind Direction</th><td>${w.winddirection}°</td></tr>
+        <tr><th>Time</th><td>${w.time}</td></tr>
+      </table>
+    `;
+  });
+}
+
+
+
+
+
+
+
+
+
+const cities = [
+  { name: "Pune", latitude: 18.5204, longitude: 73.8567 },
+  { name: "Mumbai", latitude: 19.0760, longitude: 72.8777 },
+  { name: "Aurangabad", latitude: 19.8762, longitude: 75.3433 },
+];
+
+async function displayWeatherForCities() {
+  const container = document.getElementById('city-weather-list');
+  
+ 
+  container.innerHTML = '';
+
+  for (const city of cities) {
+    try {
+      const url = `https://api.open-meteo.com/v1/forecast?latitude=${city.latitude}&longitude=${city.longitude}&current_weather=true`;
+      const res = await fetch(url);
+      const data = await res.json();
+      const w = data.current_weather;
+
+     
+      const cityDiv = document.createElement('div');
+      cityDiv.className = "bg-white p-4 rounded-lg shadow-md border-l-4 border-black flex justify-between items-center";
+      
+      cityDiv.innerHTML = `
+        <div>
+          <h2 class="text-xl font-bold">${city.name}</h2>
+          <p class="text-gray-500 text-sm">${w.time}</p>
+        </div>
+        <div class="text-right">
+          <div class="text-2xl font-semibold">${w.temperature}°C</div>
+          <div class="text-xs text-gray-400">Wind: ${w.windspeed} km/h</div>
+        </div>
+      `;
+
+      container.appendChild(cityDiv);
+    } catch (error) {
+      console.error(`Failed to fetch weather for ${city.name}:`, error);
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+async function fetchGithubProfile(username) {
+  const url = `https://api.github.com/users/${username}`;
+  const res = await fetch(url);
+
+  if (!res.ok) {
+    throw new Error(`GitHub user not found: ${username}`);
+  }
+
+  return res.json();
+}
+
+async function displayGithubProfile(username) {
+  try {
+    const profile = await fetchGithubProfile(username);
+
+    console.log("\n GitHub Profile");
+    
+
+    console.table({
+      Username: profile.login,
+      PublicRepos: profile.public_repos,
+      Followers: profile.followers,
+      Following: profile.following,
+      ProfileURL: profile.html_url,
+      CreatedAt: new Date(profile.created_at).toLocaleDateString()
+    });
+  } catch (err) {
+    console.error("Error fetching GitHub profile:", err.message);
+  }
+}
+
+ 
+
+
+
+async function main() {
+
+  await displayWeather();
+  await displayWeatherForCities();
+  await displayGithubProfile("yashhhh18-bounteous"); 
+}
+
+main();
